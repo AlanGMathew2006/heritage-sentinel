@@ -13,3 +13,19 @@ During the hidden-trap experiment, when adjusting the variables to use set, the 
 # Question (Lab P3): Your Lab 2 oracle was correct when you wrote it. What does its failure here tell you about tests over time?
 
 The failure of the oracle here told me that Lab 2 was only checking for prerequisites nad completeness which made it approve a plan that was valid under the old requirements. However, the old oracle was not familiar with the new implementation of the tranche-cost rule showing that the tests are only valid at the time they were created. This means that tests decay over time and as new implementations are made, the tests should be updated as well.
+
+# Question (Lab P4): Why does the whileloop always terminate? What quantity grows each pass, and what bounds it?
+
+The whileloop always terminates because it only loops whhile new conclusions are being added to the known set but there is only a finite number of symbols. Furthermore, the quantity that grows each pass is the known set and it is bounded by those symbols in facts and clauses.
+
+# Question (Lab P4): Why does explain call sorted(premises)
+
+Explain calls sorted(premises) becuase then the proof lines would be generated in a consistent, deterministic order which would ensure stable testing.
+
+# Question (Lab P4): You’ll see the proofs can differ because different rules may derive the same symbol, and whichever rule fires first gets recorded. Write one sentence explaining why this matters for a rejection log that someone might be audited against.
+
+Clause order matter for audit logs because whichever rule fires first determines the recorded reason, which can change how a rejection is explained durign an audit.
+
+# Question (Lab P4): Try to write a rule that rejects a report with severity major but no damage listed. Why can't you express it as a Horn clause? What would you have to add to the system, and what does it cost?
+
+You can't express this rule as a Horn clause because it depends ot the abscence of a damage fact, and to support that you would need to implement a way to check that not finding a fact would prove as evidence that the fact is false to the system. This would in return cost more complexity and more expensive inference.
