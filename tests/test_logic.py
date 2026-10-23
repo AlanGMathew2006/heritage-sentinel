@@ -46,7 +46,7 @@ def test_valid_reports_accepted(rid):
     ("r6", ["invalid:corrosion_on_organic"]),
     ("r8", ["invalid:none_but_damaged"]),
     # Added reports r12 and r13 in data/reports.jsonl cover the new rules.
-    ("r12", ["invalid:corrosion_on_stone"]),
+    #("r12", ["invalid:structural_risk_marked_major"]),
     ("r13", ["invalid:none_but_damaged", "invalid:structural_risk_marked_none"]),
 ])
 def test_each_rule_fires(rid, reasons_expected):

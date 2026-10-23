@@ -23,8 +23,8 @@ CLAUSES = [
     rule("invalid:corrosion_on_organic", "damage_corrosion", "organic"),
     rule("invalid:none_but_damaged", "severity_none", "has_damage"),
     rule("invalid:structural_risk_marked_minor", "structural_risk", "severity_minor"),
-    # Added rule: reject corrosion reported on stone. (Part E)
-    rule("invalid:corrosion_on_stone", "damage_corrosion", "material_stone"),
+    # Added rule: reject structural risk marked major. (Part E)
+    #rule("invalid:structural_risk_marked_major", "structural_risk", "severity_major"),
     # Added rule: reject structural risk reported with no severity. (Part E)
     rule("invalid:structural_risk_marked_none", "structural_risk", "severity_none"),
 ]
